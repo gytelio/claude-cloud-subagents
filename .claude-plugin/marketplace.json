@@ -1,0 +1,26 @@
+{
+  "name": "claude-cloud-subagents",
+  "owner": {
+    "name": "gytelio"
+  },
+  "plugins": [
+    {
+      "name": "cloud-agents",
+      "source": "./skills/cloud-agents",
+      "skills": "./",
+      "strict": false,
+      "description": "Sends jobs to isolated agents on Claude's cloud VMs and brings their reports back into this session. Claude Code only. Use when the user asks to run, send, or spawn agents in the cloud, or invokes /cloud-agents.",
+      "keywords": [
+        "cloud-agents",
+        "cloud",
+        "subagents",
+        "parallel-agents",
+        "scheduled-task",
+        "pane",
+        "claude-code"
+      ],
+      "category": "development",
+      "version": "0.1.0"
+    }
+  ]
+}
