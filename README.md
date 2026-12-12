@@ -11,7 +11,9 @@ The plugin has two parts:
 
 Claude Code only. It does not work in Gemini, Codex, or claude.ai chat.
 
-Hack to reuse the built-in schedules, It launches each job through one Claude cloud scheduled task, which was not built for this. It is meant to last until Claude Code ships cloud subagents of its own. 
+This is a hack: it launches each job through one Claude cloud scheduled task, which was not built for this. It is meant to last until Claude Code ships cloud subagents of its own.
+
+Works as a sandbox. Each job runs on its own cloud VM, away from your machine. Agents follow least privilege: each gets only the tools and connectors it needs. Your session gets back a short report from each job, not its full session.
 
 ## Before you start
 
