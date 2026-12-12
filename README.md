@@ -7,6 +7,8 @@ The plugin has two parts:
 - **The skill** splits the work into jobs, launches them, and collects the reports.
 - **The pane** lists the cloud sessions with their state, last tool call, and a link to each. It opens at the first launch, or with `/cloud-pane`.
 
+![The cloud agents pane listing running and finished jobs](example.png)
+
 Claude Code only. It does not work in Gemini, Codex, or claude.ai chat.
 
 Hack to reuse the built-in schedules, It launches each job through one Claude cloud scheduled task, which was not built for this. It is meant to last until Claude Code ships cloud subagents of its own. 
