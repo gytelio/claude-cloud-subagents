@@ -226,7 +226,10 @@ const json = (text: string): Record<string, unknown> =>
 const sorted = (list: readonly string[]): string[] => [...new Set(list)].sort()
 
 function normalizeRepoUrl(remote: string): string {
-  const trimmed = remote.trim().replace(/\.git$/, '')
+  const trimmed = remote
+    .trim()
+    .replace(/\.git$/, '')
+    .replace(/^(https?:\/\/)[^/@]+@/i, '$1')
   const ssh = /^git@([^:]+):(.+)$/.exec(trimmed)
 
   return ssh === null ? trimmed : `https://${ssh[1]}/${ssh[2]}`
