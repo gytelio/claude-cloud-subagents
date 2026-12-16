@@ -13,13 +13,21 @@ Claude Code only. It does not work in Gemini, Codex, or claude.ai chat.
 
 This is a hack: it launches each job through one Claude cloud scheduled task, which was not built for this. It is meant to last until Claude Code ships cloud subagents of its own.
 
-Works as a sandbox. Each job runs on its own cloud VM, away from your machine. Agents follow least privilege: each gets only the tools and connectors it needs. Your session gets back a short report from each job, not its full session.
+Each job runs in a sandbox: its own cloud VM, away from your machine and your local files. By default an agent gets only the tools and connectors its job needs. Your session gets back a short report from each job, not its full session.
+
+## Installation
+
+In Claude Code:
+
+```bash
+/plugin marketplace add gytelio/claude-cloud-subagents
+/plugin install cloud-agents@claude-cloud-subagents
+```
 
 ## Before you start
 
 - **A Claude account with cloud sessions.** You must be signed in to Claude Code with a Claude account, not an API key.
-- **GitHub connected to that account** at https://claude.ai/connect-github. Without it, the cloud VM cannot clone a private repo.
-- **Pushed branches.** The VM clones from GitHub, so local commits that are not pushed are not there.
+- **GitHub connected to that account** at https://claude.ai/connect-github. For jobs that need a repository. Without it, the cloud VM cannot clone a private repo.
 - **Secrets in your cloud environment**, set at https://claude.ai/code. Nothing from your machine carries over: no `~/.claude`, no local MCP servers, no local environment variables. Have multiple environments for different sub-agents.
   - **Prefer network secrets.** In the environment's settings, add a secret per host (for example `api.example.com`). A proxy adds it to requests for that host, so the model never holds the token and it cannot end up in a prompt or a run log. Use an environment variable only for a tool that cannot work this way.
 
@@ -45,25 +53,19 @@ See [`SKILL.md`](skills/cloud-agents/SKILL.md) for the full procedure.
 
 ## Limits
 
-1. Cost: cloud agents are not more expensive than local subagents in most cases.
+1. Race: every job launches from the same scheduled task, so do not launch from several local sessions at the same time.
+2. One environment per job: a job that must "research a site on the web, then call an API with what it found" should be split into two jobs.
+3. Cleanup: finished cloud sessions are not deleted for you. Delete them by hand at https://claude.ai/code.
+4. Report length: a report is trimmed to 1,800 characters, because Claude cuts `get_run_log` output at 2,000. When a report is longer, the main agent asks the job for the rest. 
+   - The main agent never sees the cloud agent's full session, only its report. Built-in local subagents work the same way.
+5. Approval: a job that edits, uses a connector, or runs outside `Default` needs your yes. The model asks for it and the plugin trusts the model
+
+## Cost
+  Cloud agents are not more expensive than local subagents in most cases.
    - A local subagent loads every tool, MCP server and skill your session has connected
      before it starts. A cloud agent loads only the tools its job needs.
    - A cloud agent costs more in your own session: launching it and reading its log are
      extra calls, while a local subagent just hands its report back.
    - So cloud costs more only when you have few tools connected or your session is very long.
    - Either way, a cheaper model for the job cuts the cost.
-2. Race: every job launches from the same scheduled task, so do not launch from several local sessions at the same time.
-3. One environment per job: a job that must "research a site on the web, then call an API with what it found" should be split into two jobs.
-4. Cleanup: finished cloud sessions are not deleted for you. Delete them by hand at https://claude.ai/code.
-5. Report length: a report is trimmed to 1,800 characters, because Claude cuts `get_run_log` output at 2,000. When a report is longer, the main agent asks the job for the rest. 
-   - The main agent never sees the cloud agent's full session, only its report. Built-in local subagents work the same way.
-6. Approval: a job that edits, uses a connector, or runs outside `Default` needs your yes. The model asks for it and the plugin trusts the model
 
-## Installation
-
-In Claude Code:
-
-```bash
-/plugin marketplace add gytelio/claude-cloud-subagents
-/plugin install cloud-agents@claude-cloud-subagents
-```
