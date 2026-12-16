@@ -57,6 +57,7 @@ See [`SKILL.md`](skills/cloud-agents/SKILL.md) for the full procedure.
 4. Cleanup: finished cloud sessions are not deleted for you. Delete them by hand at https://claude.ai/code.
 5. Report length: a report is trimmed to 1,800 characters, because Claude cuts `get_run_log` output at 2,000. When a report is longer, the main agent asks the job for the rest. 
    - The main agent never sees the cloud agent's full session, only its report. Built-in local subagents work the same way.
+6. Approval: a job that edits, uses a connector, or runs outside `Default` needs your yes. The model asks for it and the plugin trusts the model
 
 ## Installation
 
