@@ -1,5 +1,6 @@
 {
   "name": "claude-cloud-subagents",
+  "description": "Run Claude Code subagents as isolated cloud sessions.",
   "owner": {
     "name": "gytelio"
   },
@@ -7,8 +8,6 @@
     {
       "name": "cloud-agents",
       "source": "./skills/cloud-agents",
-      "skills": "./",
-      "strict": false,
       "description": "Sends jobs to isolated agents on Claude's cloud VMs and brings their reports back into this session. Claude Code only. Use when the user asks to run, send, or spawn agents in the cloud, or invokes /cloud-agents.",
       "keywords": [
         "cloud-agents",

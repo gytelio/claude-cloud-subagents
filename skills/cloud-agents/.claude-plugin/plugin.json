@@ -1,0 +1,10 @@
+{
+  "name": "cloud-agents",
+  "version": "0.1.0",
+  "description": "Sends jobs to isolated agents on Claude's cloud VMs and brings their reports back into this session. Claude Code only. Use when the user asks to run, send, or spawn agents in the cloud, or invokes /cloud-agents.",
+  "author": { "name": "gytelio" },
+  "repository": "https://github.com/gytelio/claude-cloud-subagents",
+  "license": "MIT",
+  "keywords": ["cloud-agents", "cloud", "subagents", "parallel-agents", "claude-code"],
+  "skills": "./"
+}
