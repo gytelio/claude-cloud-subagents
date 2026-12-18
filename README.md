@@ -35,7 +35,7 @@ Claude splits the work into jobs, shows you each job's tools and environment, as
 - ...
 ```
 
-Ask in plain words, or run `/cloud-agents`. Open the pane any time with `/cloud-pane`.
+Ask in plain words, or run `/cloud-agents`. Pane opens automatically, also open the pane any time with `/cloud-pane`.
 
 ## Before you start
 
@@ -71,7 +71,3 @@ This launches jobs through a Claude cloud scheduled task, which wasn't built for
 - **Approvals rely on the model.** A job that edits, uses a connector, or runs outside `Default` needs your yes. The model asks; the plugin trusts it.
 
 Claude Code only. It does not work in Gemini, Codex, or claude.ai chat.
-
-## License
-
-See [LICENSE](LICENSE).
